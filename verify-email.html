@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>PetAI 信箱驗證</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F8F4E8;
+      color: #594631;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Microsoft JhengHei", sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 26px;
+      border-radius: 26px;
+      background: #FFFCF5;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(89,70,49,0.08);
+    }
+
+    .brand {
+      color: #B98543;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      color: #A28E71;
+      font-size: 15px;
+    }
+
+    .icon {
+      font-size: 60px;
+      margin: 28px 0 12px;
+    }
+
+    h1 {
+      font-size: 27px;
+      margin: 12px 0;
+    }
+
+    p {
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .notice {
+      background: #F6EBD2;
+      padding: 16px;
+      border-radius: 14px;
+      margin: 24px 0;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: #A28E71;
+    }
+
+    a {
+      color: #B98543;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+
+    <div class="brand">🐾 PetAI</div>
+    <div class="subtitle">寵物生活小日子</div>
+
+    <div class="icon" id="icon">💌</div>
+
+    <h1 id="title">信箱驗證</h1>
+
+    <p id="message">
+      請返回 PetAI APP 登入帳號，
+      確認信箱是否已完成驗證。
+    </p>
+
+    <div class="notice" id="notice">
+      請使用註冊時的電子郵件與密碼登入。
+    </div>
+
+    <p>
+      讓我們一起記錄寵物的健康與生活 ❤️
+    </p>
+
+    <div class="footer">
+      需要協助嗎？<br>
+      <a href="mailto:loveme80424@gmail.com">
+        聯絡 PetAI 客服
+      </a>
+      <br><br>
+      © PetAI 工作室
+    </div>
+
+  </main>
+
+  <script>
+    const query = new URLSearchParams(location.search);
+    const hash = new URLSearchParams(
+      location.hash.substring(1)
+    );
+
+    const get = (key) =>
+      hash.get(key) || query.get(key);
+
+    const error =
+      get("error") ||
+      get("error_code") ||
+      get("error_description");
+
+    const success =
+      get("access_token") &&
+      get("type") === "signup";
+
+    const icon = document.getElementById("icon");
+    const title = document.getElementById("title");
+    const message = document.getElementById("message");
+    const notice = document.getElementById("notice");
+
+    if (error) {
+      icon.textContent = "⚠️";
+      title.textContent = "驗證未完成";
+      message.textContent =
+        "驗證連結可能已過期、失效或使用過。";
+      notice.textContent =
+        "請先返回 PetAI 嘗試登入，若仍無法登入，請重新取得驗證信或聯絡客服。";
+    } else if (success) {
+      icon.textContent = "✅";
+      title.textContent = "信箱驗證成功";
+      message.textContent =
+        "恭喜你完成信箱驗證，歡迎加入 PetAI！";
+      notice.textContent =
+        "現在可以關閉此網頁，返回 PetAI APP 登入帳號。";
+    }
+
+    // 移除網址中的驗證資訊，不儲存登入憑證。
+    history.replaceState(
+      null, "", location.pathname
+    );
+  </script>
+
+</body>
+</html>
